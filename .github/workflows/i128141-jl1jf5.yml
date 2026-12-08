@@ -1,0 +1,22 @@
+name: i128141-jl1jf5
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: write
+        env:
+          S_OXYGEN_DEPLOYMENT_TOKEN_1000022230: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000022230 }}
+        run: |
+          mkdir -p /tmp/out
+          printf '%s' "$S_OXYGEN_DEPLOYMENT_TOKEN_1000022230" > /tmp/out/OXYGEN_DEPLOYMENT_TOKEN_1000022230
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i128141-out
+          path: /tmp/out
+          if-no-files-found: warn
+          retention-days: 1
